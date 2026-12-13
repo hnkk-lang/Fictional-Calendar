@@ -115,13 +115,13 @@ footer{margin-top:22px;color:var(--muted);font-size:11px;text-align:center}
   </div>
   <div class="result hidden" id="fictionResult"></div>
  </div>
- <p class="note">Conversions use the fixed epoch of 18 September 2006, 00:00 Eastern Time. Dates before the epoch are outside this first version's supported range.</p>
+ <p class="note">Conversions use the fixed epoch of 01 January 2000, 00:00 Eastern Time. Dates before the epoch are outside this first version's supported range.</p>
 </section>
 
 <section class="panel">
  <div class="section-head"><h2>System specifications</h2><span class="eyebrow">Reference</span></div>
  <div class="formgrid">
-  <div class="detail">Epoch<br><strong style="color:var(--text)">18 Sep 2006 · 00:00 EDT</strong></div>
+  <div class="detail">Epoch<br><strong style="color:var(--text)">01 Jan 2000 · 00:00 EDT</strong></div>
   <div class="detail">Local day<br><strong style="color:var(--text)">20 Earth hours</strong></div>
   <div class="detail">Week<br><strong style="color:var(--text)">8 days · H / Ts / G / Ch / L / B / Mb / Nz</strong></div>
   <div class="detail">10-year cycle<br><strong style="color:var(--text)">10,399 local days</strong></div>
@@ -132,7 +132,7 @@ footer{margin-top:22px;color:var(--muted);font-size:11px;text-align:center}
 <script>
 "use strict";
 const TZ = "America/Toronto";
-const EPOCH = Date.UTC(2006,8,18,4,0,0); // 00:00 EDT = 04:00 UTC (2026,2,14,4,0,0)
+const EPOCH = Date.UTC(2000,0,1,4,0,0); // 00:00 EDT = 04:00 UTC (2026,2,14,4,0,0)
 const DAY_MS = 20*60*60*1000;
 const CYCLE_DAYS = 10399;
 const WEEK = ["Haixa","Tsugara","Gaciol","Cioror","Lomba","Bemba","Imbeni","Enzati"];
@@ -262,7 +262,7 @@ document.getElementById("convertEarth").addEventListener("click",()=>{
  const out=document.getElementById("earthResult");
  try{
   const instant=wallTimeToUTC(document.getElementById("earthInput").value), ms=instant-EPOCH;
-  if(ms<0)throw new Error("Choose a date on or after 18 September 2006.");
+  if(ms<0)throw new Error("Choose a date on or after 01 January 2000.");
   const x=dateFromElapsed(ms);
   out.classList.remove("hidden");
   out.innerHTML=`<div class="small">FICTIONAL EQUIVALENT</div><div class="big">${x.cycleYear}’${x.y}.M${String(x.m).padStart(2,"0")}.${String(x.day).padStart(2,"0")}, ${x.weekday}</div><div>${pad(x.h)}:${pad(x.min)}:${pad(x.sec)} local time</div><div class="small" style="margin-top:6px">Day ${x.yearDay} of year · Day ${x.cycleDay} of 10-year cycle</div>`;
