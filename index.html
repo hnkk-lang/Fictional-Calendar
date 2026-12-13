@@ -56,7 +56,7 @@ footer{margin-top:22px;color:var(--muted);font-size:11px;text-align:center}
 <body>
 <main>
 <header>
- <div><div class="kicker">Independent chronometry interface</div><h1>CHRONOMETRY</h1><div class="sub">Dual planetary timekeeping · Epoch 001</div></div>
+ <div><div class="kicker">Independent chronometry interface</div><h1>CHRONOMETRY</h1><div class="sub">Dual planetary timekeeping · Epoch 002</div></div>
  <div class="status">● SYSTEM ONLINE</div>
 </header>
 
@@ -106,22 +106,22 @@ footer{margin-top:22px;color:var(--muted);font-size:11px;text-align:center}
  </div>
  <div id="fictionForm" class="hidden" style="margin-top:15px">
   <div class="formgrid">
-   <div><label for="fYear">Cycle year (1–10)</label><input id="fYear" type="number" min="1" max="10" value="1"></div>
-   <div><label for="fCycle">10-year cycle number</label><input id="fCycle" type="number" min="1" value="1"></div>
+   <div><label for="fYear">Absolute year</label><input id="fYear" type="number" min="1" max="10" value="1"></div>
+   <div><label for="fCycle">Current 10-year cycle number</label><input id="fCycle" type="number" min="1" value="1"></div>
    <div><label for="fMonth">Month</label><input id="fMonth" type="number" min="1" max="18" value="6"></div>
    <div><label for="fDay">Day</label><input id="fDay" type="number" min="1" max="59" value="35"></div>
-   <div><label for="fTime">Fictional local time</label><input id="fTime" type="time" step="1" value="17:24:00"></div>
+   <div><label for="fTime">Fictional local time</label><input id="fTime" type="time" step="1" value="00:00:00"></div>
    <div style="display:flex;align-items:end"><button class="primary" id="convertFiction" type="button" style="width:100%">Convert date</button></div>
   </div>
   <div class="result hidden" id="fictionResult"></div>
  </div>
- <p class="note">Conversions use the fixed epoch of 14 March 2026, 00:00 Eastern Time. Dates before the epoch are outside this first version's supported range.</p>
+ <p class="note">Conversions use the fixed epoch of 18 September 2006, 00:00 Eastern Time. Dates before the epoch are outside this first version's supported range.</p>
 </section>
 
 <section class="panel">
  <div class="section-head"><h2>System specifications</h2><span class="eyebrow">Reference</span></div>
  <div class="formgrid">
-  <div class="detail">Epoch<br><strong style="color:var(--text)">14 Mar 2026 · 00:00 EDT</strong></div>
+  <div class="detail">Epoch<br><strong style="color:var(--text)">18 Sep 2006 · 00:00 EDT</strong></div>
   <div class="detail">Local day<br><strong style="color:var(--text)">20 Earth hours</strong></div>
   <div class="detail">Week<br><strong style="color:var(--text)">8 days · H / Ts / G / Ch / L / B / Mb / Nz</strong></div>
   <div class="detail">10-year cycle<br><strong style="color:var(--text)">10,399 local days</strong></div>
@@ -132,7 +132,7 @@ footer{margin-top:22px;color:var(--muted);font-size:11px;text-align:center}
 <script>
 "use strict";
 const TZ = "America/Toronto";
-const EPOCH = Date.UTC(2026,2,14,4,0,0); // 00:00 EDT = 04:00 UTC
+const EPOCH = Date.UTC(2006,8,18,4,0,0); // 00:00 EDT = 04:00 UTC (2026,2,14,4,0,0)
 const DAY_MS = 20*60*60*1000;
 const CYCLE_DAYS = 10399;
 const WEEK = ["Haixa","Tsugara","Gaciol","Cioror","Lomba","Bemba","Imbeni","Enzati"];
@@ -235,7 +235,7 @@ function update(){
  document.getElementById("localDate").textContent=
   `${x.cycleYear}’${x.y}.M${String(x.m).padStart(2,"0")}.${String(x.day).padStart(2,"0")}, ${x.weekday}`;
 
- document.getElementById("localWeekday").textContent=`Weekday ${x.weekday} · ${x.yearDay} of ${x.yearLength} days this year`;
+ document.getElementById("localWeekday").textContent=`${x.yearDay} of ${x.yearLength} days this year`;
 
  document.getElementById("yearDay").textContent=x.yearDay;
  document.getElementById("cycleYear").textContent=`${x.cycleYear} / 10`;
@@ -262,10 +262,10 @@ document.getElementById("convertEarth").addEventListener("click",()=>{
  const out=document.getElementById("earthResult");
  try{
   const instant=wallTimeToUTC(document.getElementById("earthInput").value), ms=instant-EPOCH;
-  if(ms<0)throw new Error("Choose a date on or after 14 March 2026.");
+  if(ms<0)throw new Error("Choose a date on or after 18 September 2006.");
   const x=dateFromElapsed(ms);
   out.classList.remove("hidden");
-  out.innerHTML=`<div class="small">FICTIONAL EQUIVALENT</div><div class="big">Cycle ${x.cycle} · Year ${x.y} · Month ${x.m} · Day ${x.day}</div><div>${x.weekday} · ${pad(x.h)}:${pad(x.min)}:${pad(x.sec)} local time</div><div class="small" style="margin-top:6px">Day ${x.yearDay} of year · Day ${x.cycleDay} of 10-year cycle</div>`;
+  out.innerHTML=`<div class="small">FICTIONAL EQUIVALENT</div><div class="big">${x.cycleYear}’${x.y}.M${String(x.m).padStart(2,"0")}.${String(x.day).padStart(2,"0")}, ${x.weekday}</div><div>${pad(x.h)}:${pad(x.min)}:${pad(x.sec)} local time</div><div class="small" style="margin-top:6px">Day ${x.yearDay} of year · Day ${x.cycleDay} of 10-year cycle</div>`;
  }catch(e){showError(out,e.message);}
 });
 document.getElementById("convertFiction").addEventListener("click",()=>{
